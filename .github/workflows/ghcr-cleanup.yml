@@ -85,7 +85,7 @@ jobs:
     permissions:
       packages: write
     steps:
-      - uses: dataaxiom/ghcr-cleanup-action@v1.2.2
+      - uses: dataaxiom/ghcr-cleanup-action@v1.3.0
         with:
           packages: ${{ needs.list-packages.outputs.package-list }}
           delete-tags: '*${{ env.STAGING_INFIX }}${{ github.event.pull_request.number }}'
@@ -104,7 +104,7 @@ jobs:
       packages: write
     steps:
       # Action B.1.
-      - uses: dataaxiom/ghcr-cleanup-action@v1.2.2
+      - uses: dataaxiom/ghcr-cleanup-action@v1.3.0
         with:
           packages: ${{ needs.list-packages.outputs.package-list }}
           delete-tags: '*${{ env.STAGING_INFIX }}*'
@@ -112,7 +112,7 @@ jobs:
           dry-run: ${{ env.DRY_RUN }}
 
       # Action B.2.
-      - uses: dataaxiom/ghcr-cleanup-action@v1.2.2
+      - uses: dataaxiom/ghcr-cleanup-action@v1.3.0
         with:
           packages: ${{ needs.list-packages.outputs.package-list }}
           exclude-tags: '*${{ env.STAGING_INFIX }}*'

@@ -199,7 +199,7 @@ __global__ void max({type}* __restrict__ const dst, const {type}* __restrict__ c
         cuda_compiler_version = semantic_version.Version(cuda_compiler.version)
 
         matcher_type: type[AtomicMatcher | ReductionMatcher]
-        if cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23'):
+        if cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23,<23.1.4'):
             matcher_type = AtomicMatcher
             operation = 'CAS'
             matched_modifiers = {'CAS', 'STRONG', 'SYS'}

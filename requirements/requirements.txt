@@ -10,5 +10,5 @@ pyyaml
 regex
 rich
 semantic_version
-system-helpers>=0.0.3
+system-helpers>=0.0.4
 typing-extensions>=4.4.0

@@ -18,7 +18,7 @@ requires = [
     "regex",
     "rich",
     "semantic_version",
-    "system-helpers>=0.0.3",
+    "system-helpers>=0.0.4",
     "typing-extensions>=4.4.0",
 
     # Requirements from requirements/requirements.python.txt that are required by mypyc.

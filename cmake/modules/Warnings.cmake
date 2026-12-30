@@ -1,6 +1,10 @@
 # This file contains setup w.r.t. compiler flags related to warnings.
 include_guard(GLOBAL)
 
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.5)
+    cmake_diagnostic(DEMOTE CMD_NON_TARGET_DIRECTIVE WARN)
+endif()
+
 # Compiler flags that we always want.
 set(REPROSPECT_COMPILE_WARNINGS -Wall -Wextra -Werror)
 

@@ -10,7 +10,7 @@ def to_output(value: str) -> None:
     logging.info(value)
     print(value)
 
-def bool_to_str(value: bool) -> str: # ruff:ignore[boolean-type-hint-positional-argument]
+def bool_to_str(value: bool) -> str: # ruff:ignore[boolean-annotated-positional-parameter]
     return 'true' if value else 'false'
 
 def str_to_bool(value: str) -> bool:

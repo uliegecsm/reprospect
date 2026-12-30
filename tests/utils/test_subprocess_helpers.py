@@ -112,7 +112,7 @@ for line in LINES:
     print(line)
 """
 
-        with tempfile.NamedTemporaryFile(mode='w+', suffix='.py') as tmpfile:
+        with tempfile.NamedTemporaryFile(mode='w+', suffix='.py', encoding='utf-8') as tmpfile:
 
             tmpfile.write(CODE)
             tmpfile.flush()

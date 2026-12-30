@@ -89,7 +89,7 @@ class ControlFlow:
     """
     Analyze SASS instructions from a :py:class:`reprospect.tools.binaries.sass.decoder.Decoder` to construct a :py:class:`reprospect.tools.binaries.sass.controlflow.Graph`.
     """
-    BRANCHING: typing.Final[re.Pattern[str]] = re.compile('(' + '|'.join(( # ruff:ignore[static-join-to-f-string]
+    BRANCHING: typing.Final[re.Pattern[str]] = re.compile('(' + '|'.join(( # ruff:ignore[unnecessary-str-join]
         'BPT',
         'BRA',
         'BREAK',
@@ -105,7 +105,7 @@ class ControlFlow:
     Branching instructions that create a new basic block.
     """
 
-    SYNCHRONIZATION: typing.Final[re.Pattern[str]] = re.compile('(' + '|'.join(( # ruff:ignore[static-join-to-f-string]
+    SYNCHRONIZATION: typing.Final[re.Pattern[str]] = re.compile('(' + '|'.join(( # ruff:ignore[unnecessary-str-join]
         'BSSY',
     )) + ')')
 

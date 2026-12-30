@@ -29,8 +29,8 @@ class CMakeMixin(abc.ABC):
     """
     Mixin to integrate with CMake build system.
     """
-    CMAKE_BINARY_DIR = EnvironmentField(converter=pathlib.Path)
-    CMAKE_CURRENT_BINARY_DIR = EnvironmentField(converter=pathlib.Path)
+    CMAKE_BINARY_DIR: EnvironmentField[pathlib.Path] = EnvironmentField(converter=pathlib.Path)
+    CMAKE_CURRENT_BINARY_DIR: EnvironmentField[pathlib.Path] = EnvironmentField(converter=pathlib.Path)
 
     @classmethod
     @abc.abstractmethod

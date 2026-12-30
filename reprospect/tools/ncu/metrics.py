@@ -4,6 +4,7 @@ import dataclasses
 import enum
 import sys
 import typing
+from typing import TypeAlias
 
 if sys.version_info >= (3, 11):
     from enum import StrEnum
@@ -12,10 +13,10 @@ else:
 
 
 #: A single metric value type.
-ValueType: typing.TypeAlias = int | float
+ValueType: TypeAlias = int | float
 
 #: A single metric value type or a dictionary of submetric values of such type.
-MetricData: typing.TypeAlias = ValueType | dict[str, ValueType]
+MetricData: TypeAlias = ValueType | dict[str, ValueType]
 
 class Metric:
     """
@@ -160,7 +161,7 @@ class MetricDeviceAttribute:
     def labels(self) -> tuple[str]:
         return self.gather()
 
-MetricCorrelationDataType: typing.TypeAlias = dict[str | int, ValueType]
+MetricCorrelationDataType: TypeAlias = dict[str | int, ValueType]
 
 @dataclasses.dataclass(frozen=True, slots=True)
 class MetricCorrelationData:
@@ -580,7 +581,7 @@ class WarpStall:
     ShortScoreboard: typing.Final[type[WarpStallShortScoreboard]] = WarpStallShortScoreboard # pylint: disable=invalid-name
 
 
-MetricKind: typing.TypeAlias = Metric | MetricCorrelation | MetricDeviceAttribute
+MetricKind: TypeAlias = Metric | MetricCorrelation | MetricDeviceAttribute
 
 def gather(metrics: typing.Iterable[MetricKind]) -> tuple[str, ...]:
     """

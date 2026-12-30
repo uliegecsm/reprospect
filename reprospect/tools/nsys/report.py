@@ -36,7 +36,7 @@ class ReportPatternSelector:
 
 class ReportNvtxEvents(rich_helpers.TreeMixin):
     def __init__(self, events: pandas.DataFrame) -> None:
-        self.events = events
+        self.events: typing.Final[pandas.DataFrame] = events
 
     def get(self, accessors: typing.Sequence[str]) -> pandas.DataFrame:
         """
@@ -77,7 +77,7 @@ class Report:
     Helper for reading the `SQLite` export of a ``nsys`` report.
     """
     def __init__(self, *, db: pathlib.Path) -> None:
-        self.db = db
+        self.db: typing.Final[pathlib.Path] = db
         self.conn: sqlite3.Connection | None = None
 
     def __enter__(self) -> Self:

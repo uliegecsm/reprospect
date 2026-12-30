@@ -224,7 +224,7 @@ class ArchitectureAwarePatternMatcher(PatternMatcher):
     Base class for matchers that generate patterns based on architecture.
     """
     def __init__(self, arch: NVIDIAArch) -> None:
-        self.arch = arch
+        self.arch: typing.Final[NVIDIAArch] = arch
         super().__init__(pattern=self._build_pattern())
 
     @abc.abstractmethod
@@ -252,7 +252,7 @@ class ArchitectureAndVersionAwarePatternMatcher(ArchitectureAwarePatternMatcher,
             ATOM.E.ADD.S32.STRONG.CTA PT, RZ, [R2], R5
     """
     def __init__(self, arch: NVIDIAArch, version: semantic_version.Version | None = None) -> None:
-        self.version = version if version is not None else semantic_version.Version(os.environ['CUDA_VERSION'])
+        self.version: typing.Final[semantic_version.Version] = version if version is not None else semantic_version.Version(os.environ['CUDA_VERSION'])
         super().__init__(arch=arch)
 
 class OpcodeModsMatcher(PatternMatcher):

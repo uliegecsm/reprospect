@@ -2,13 +2,14 @@ import functools
 import json
 import pathlib
 import typing
+from typing import TypeAlias
 
 import cmake_file_api.kinds
 import cmake_file_api.kinds.toolchains.v1
 import cmake_file_api.reply.v1
 import ijson
 
-CacheDict: typing.TypeAlias = dict[str, dict[str, typing.Any]]
+CacheDict: TypeAlias = dict[str, dict[str, typing.Any]]
 """
 The CMake cache is a nested dictionary.
 
@@ -17,7 +18,7 @@ References:
 * https://cmake.org/cmake/help/latest/manual/cmake-file-api.7.html#object-kind-cache
 """
 
-ToolchainDict: typing.TypeAlias = dict[str, dict[str, typing.Any]]
+ToolchainDict: TypeAlias = dict[str, dict[str, typing.Any]]
 """
 The CMake toolchain is a nested dictionary.
 
@@ -26,7 +27,7 @@ References:
 * https://cmake.org/cmake/help/latest/manual/cmake-file-api.7.html#object-kind-toolchains
 """
 
-CodemodelDict: typing.TypeAlias = dict[str, str | list[typing.Any]]
+CodemodelDict: TypeAlias = dict[str, str | list[typing.Any]]
 """
 The CMake code model is a dictionary.
 
@@ -35,7 +36,7 @@ References:
 * https://cmake.org/cmake/help/latest/manual/cmake-file-api.7.html#object-kind-codemodel
 """
 
-TargetDict: typing.TypeAlias = dict[str, typing.Any]
+TargetDict: TypeAlias = dict[str, typing.Any]
 """
 The CMake target is a dictionary.
 
@@ -58,8 +59,8 @@ class FileAPI:
     CODEMODEL_VERSION = 2
 
     def __init__(self, cmake_build_directory: pathlib.Path) -> None:
-        self.reader = cmake_file_api.reply.v1.api.CMakeFileApiV1(build_path=cmake_build_directory)
-        self.cmake_reply_path = cmake_build_directory / '.cmake' / 'api' / 'v1' / 'reply'
+        self.reader: typing.Final[cmake_file_api.reply.v1.api.CMakeFileApiV1] = cmake_file_api.reply.v1.api.CMakeFileApiV1(build_path=cmake_build_directory)
+        self.cmake_reply_path: typing.Final[pathlib.Path] = cmake_build_directory / '.cmake' / 'api' / 'v1' / 'reply'
 
     @functools.cached_property
     def cache(self) -> CacheDict:

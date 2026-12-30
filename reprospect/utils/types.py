@@ -22,9 +22,10 @@ import dataclasses
 import enum
 import sys
 import typing
+from typing import TypeAlias
 
 import numpy
-import numpy.typing
+from numpy.typing import DTypeLike
 
 if sys.version_info >= (3, 11):
     from typing import Self
@@ -91,4 +92,4 @@ class TypeInfo:
     def __repr__(self):
         return f'{self.kind.name.lower()}{self.bits}'
 
-ConvertibleTypeInfo: typing.TypeAlias = TypeInfo | int | numpy.typing.DTypeLike
+ConvertibleTypeInfo: TypeAlias = TypeInfo | int | DTypeLike

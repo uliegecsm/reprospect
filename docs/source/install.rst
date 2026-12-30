@@ -28,6 +28,21 @@ The output should be similar to:
 The column values identify the specific GPUs visible on the system and will differ on your system.
 The output is empty if no NVIDIA GPUs are visible on the system.
 
+Type stubs
+----------
+
+`ReProspect` ships its type annotations, so type checkers such as ``mypy`` work out of the box once it is installed.
+
+To type check code that uses `ReProspect` without installing `ReProspect` and all its dependencies,
+*e.g.* in a dedicated CI job, install the type stubs instead:
+
+.. code-block:: bash
+
+   pip install reprospect-stubs
+
+Types that come from dependencies of `ReProspect`, such as :py:mod:`pandas`, are only known to the type checker
+if these dependencies (or their stubs) are also installed.
+
 Optional dependency on ``cuda-bindings``
 ----------------------------------------
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sys
 import typing
+from typing import TypeAlias
 
 from reprospect.testing.binaries.sass.instruction.address import AddressMatcher
 from reprospect.testing.binaries.sass.instruction.constant import ConstantMatcher
@@ -45,7 +46,7 @@ class ModifierValidator(InstructionMatcher):
                 return matched if self.modifier in matched.modifiers else None
         return None
 
-OperandMatcher: typing.TypeAlias = str | AddressMatcher | ConstantMatcher | RegisterMatcher
+OperandMatcher: TypeAlias = str | AddressMatcher | ConstantMatcher | RegisterMatcher
 
 class OperandValidator(InstructionMatcher):
     """

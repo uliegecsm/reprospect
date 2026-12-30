@@ -4,7 +4,9 @@ import re
 import string
 import sys
 import typing
+from typing import TypeAlias
 
+import pandas
 import rich.table
 
 from reprospect.tools.architecture import NVIDIAArch
@@ -25,7 +27,7 @@ if sys.version_info >= (3, 12):
 else:
     from typing_extensions import override
 
-DetailedRegisterUsage: typing.TypeAlias = dict[RegisterType, tuple[int, int]]
+DetailedRegisterUsage: TypeAlias = dict[RegisterType, tuple[int, int]]
 
 class Function(rich_helpers.TableMixin):
     """
@@ -153,11 +155,11 @@ class NVDisasm:
             if arch is not None and elf.arch != arch:
                 raise ValueError(f'{file} is not a CUDA binary file for {arch}')
 
-        self.file = file
-        self.arch = arch or elf.arch
-        self.demangler = demangler
+        self.file: pathlib.Path = file
+        self.arch: NVIDIAArch = arch or elf.arch
+        self.demangler: type[CuppFilt | LlvmCppFilt] = demangler
 
-        self.symtab = get_symbol_table(file=self.file)
+        self.symtab: pandas.DataFrame = get_symbol_table(file=self.file)
 
         self.functions: dict[str, Function] = {}
 

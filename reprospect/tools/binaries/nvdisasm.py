@@ -232,10 +232,10 @@ class NVDisasm:
                     #   .sectionflags
                     #   .sectioninfo
                     #   .align
-                    elif cls.SECTION_SKIP.match(line) is not None: # ruff:ignore[if-with-same-arms]
+                    elif cls.SECTION_SKIP.match(line) is not None: # ruff:ignore[if-with-identical-branches]
                         continue
                     # Skip empty lines.
-                    elif not line or line.isspace(): # ruff:ignore[if-with-same-arms]
+                    elif not line or line.isspace(): # ruff:ignore[if-with-identical-branches]
                         continue
                     elif cls.HEADER_SEP.match(line) is not None:
                         continue

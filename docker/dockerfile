@@ -27,7 +27,7 @@ RUN <<EOF
 
     printf "import re, sys\nif re.match(r'Python ${PYTHON_VERSION}.[0-9]+', '$(python${PYTHON_VERSION} --version)') is None: raise RuntimeError(f'Your Python version {sys.version} does not match ${PYTHON_VERSION}.')" | python${PYTHON_VERSION}
 
-    python${PYTHON_VERSION} -m pip install system-helpers>=0.0.3
+    python${PYTHON_VERSION} -m pip install "system-helpers>=0.0.4"
 
     apt-helpers clean
 EOF

@@ -198,7 +198,7 @@ class TestCuObjDump:
     @staticmethod
     def dump(*, file: pathlib.Path, cuobjdump: CuObjDump) -> None:
         logging.info(f'Writing parsed SASS to {file}.')
-        file.write_text(str(cuobjdump))
+        file.write_text(str(cuobjdump), encoding='utf-8')
 
     @pytest.mark.parametrize('parameters', PARAMETERS, ids=str)
     class TestSaxpy:

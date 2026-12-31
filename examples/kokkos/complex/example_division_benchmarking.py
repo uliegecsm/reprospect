@@ -130,7 +130,7 @@ class TestDivision(CMakeAwareTestCase):
 
         subprocess.check_call(cmd, cwd=self.cwd)
 
-        with file.open(mode='r') as fp:
+        with file.open(mode='r', encoding='utf-8') as fp:
             return json.load(fp=fp)
 
     @pytest.fixture(scope='class')

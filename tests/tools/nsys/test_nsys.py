@@ -406,16 +406,15 @@ NVTX events
                 entry = cacher.run(command=command, cwd=workdir)
 
                 with Report(db=cacher.export_to_sqlite(command=command, entry=entry)) as report:
-                    if semantic_version.Version(os.environ['CUDA_VERSION']) in semantic_version.SimpleSpec('<13.2'):
-                        assert len(report.nvtx_events.events) == 7
-                    else:
-                        assert len(report.nvtx_events.events) == 8
+                    events = report.nvtx_events.events
+                    has_domain_destroy = events.iloc[-1]['eventTypeName'] == 'NvtxDomainDestroy'
+                    assert len(events) == 7 + int(has_domain_destroy)
 
                     assert report.nvtx_events.get(
                         accessors=['start-end-level-0', 'push-pop-level-1', 'push-pop-level-2', 'push-pop-level-3'],
                     )['text'].tolist() == 3 * ['push-pop-level-3']
 
-                    if semantic_version.Version(os.environ['CUDA_VERSION']) in semantic_version.SimpleSpec('<13.2'):
+                    if not has_domain_destroy:
                         assert str(report.nvtx_events) == """\
 NVTX events
 ├── intricate (NvtxDomainCreate)

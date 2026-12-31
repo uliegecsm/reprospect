@@ -178,7 +178,7 @@ class TestNVDisasm:
                             self.SYMBOLS[1]: {RegisterType.GPR: (12,  9), RegisterType.PRED: (1, 1)},
                         }
                 case 75:
-                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23'):
+                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23,<23.1.4'):
                         expt_register_usage_details = {
                             self.SYMBOLS[0]: {RegisterType.GPR: (22, 18), RegisterType.PRED: (2, 2)},
                             self.SYMBOLS[1]: {RegisterType.GPR: (10,  10), RegisterType.PRED: (1, 1), RegisterType.UGPR: (5, 1)},
@@ -189,7 +189,7 @@ class TestNVDisasm:
                             self.SYMBOLS[1]: {RegisterType.GPR: (12,  9), RegisterType.PRED: (1, 1)},
                         }
                 case 80 | 86 | 89:
-                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23'):
+                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23,<23.1.4'):
                         expt_register_usage_details = {
                             self.SYMBOLS[0]: {RegisterType.GPR: (22, 18), RegisterType.PRED: (2, 2)},
                             self.SYMBOLS[1]: {RegisterType.GPR: (10,  9), RegisterType.PRED: (1, 1), RegisterType.UGPR: (6, 2)},
@@ -200,7 +200,7 @@ class TestNVDisasm:
                             self.SYMBOLS[1]: {RegisterType.GPR: (12,  9), RegisterType.PRED: (1, 1), RegisterType.UGPR: (6, 2)},
                         }
                 case 90 | 100 | 103:
-                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23'):
+                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23,<23.1.4'):
                         expt_register_usage_details = {
                             self.SYMBOLS[0]: {RegisterType.GPR: (22, 18), RegisterType.PRED: (1, 1), RegisterType.UGPR: (8, 4)},
                             self.SYMBOLS[1]: {RegisterType.GPR: (10, 10), RegisterType.PRED: (1, 1), RegisterType.UGPR: (6, 2)},
@@ -211,7 +211,7 @@ class TestNVDisasm:
                             self.SYMBOLS[1]: {RegisterType.GPR: (12, 10), RegisterType.PRED: (1, 1), RegisterType.UGPR: (6, 2)},
                         }
                 case 120 | 121:
-                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23'):
+                    if cmake_cuda_compiler.id == 'Clang' and cuda_compiler_version in semantic_version.SimpleSpec('>=23,<23.1.4'):
                         expt_register_usage_details = {
                             self.SYMBOLS[0]: {RegisterType.GPR: (22, 18),                            RegisterType.UGPR: (8, 4)},
                             self.SYMBOLS[1]: {RegisterType.GPR: (10, 10), RegisterType.PRED: (1, 1), RegisterType.UGPR: (6, 2)},

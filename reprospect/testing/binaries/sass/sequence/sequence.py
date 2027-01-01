@@ -312,6 +312,10 @@ class InSequenceMatcher(SequenceMatcher):
     def explain(self, *, instructions: typing.Sequence[Instruction | str]) -> str:
         return f'{self.matcher!r} did not match.'
 
+    @classmethod
+    def convert(cls, *, matcher) -> typing.Self:
+        return matcher if isinstance(matcher, InSequenceMatcher) else InSequenceMatcher(matcher)
+
 class AnyOfMatcher(SequenceMatcher):
     """
     Match any of the :py:attr:`matchers`.
@@ -365,7 +369,7 @@ class OrderedInterleavedInSequenceMatcher(SequenceMatcher):
     def __init__(self, matchers: typing.Iterable[SequenceMatcher | InstructionMatcher]) -> None:
         self._index: int = 0
         self.matchers: typing.Final[tuple[InSequenceMatcher, ...]] = tuple(
-            matcher if isinstance(matcher, InSequenceMatcher) else InSequenceMatcher(matcher)
+            InSequenceMatcher.convert(matcher)
             for matcher in matchers
         )
 
@@ -392,7 +396,7 @@ class UnorderedInterleavedInSequenceMatcher(UnorderedInSequenceMatcher):
     """
     def __init__(self, matchers: typing.Iterable[SequenceMatcher | InstructionMatcher]) -> None:
         super().__init__(matchers=(
-            InSequenceMatcher(matcher) if not isinstance(matcher, InSequenceMatcher) else matcher
+            InSequenceMatcher.convert(matcher)
             for matcher in matchers
         ))
 
@@ -401,7 +405,7 @@ class AllInSequenceMatcher:
     """
     Use :py:class:`InSequenceMatcher` to find all matches for :py:attr:`matcher` in a sequence of instructions.
     """
-    matcher: InSequenceMatcher = attrs.field(converter=lambda x: x if isinstance(x, InSequenceMatcher) else InSequenceMatcher(x))
+    matcher: InSequenceMatcher = attrs.field(converter=InSequenceMatcher.convert)
 
     def match(self, instructions: typing.Sequence[Instruction | str]) -> list[InstructionMatch] | list[list[InstructionMatch]]:
         if isinstance(self.matcher.matcher, InstructionMatcher):

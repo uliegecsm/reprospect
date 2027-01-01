@@ -56,12 +56,12 @@ class Cacher(abc.ABC):
         """
         :param directory: Where the cacher stores all files.
         """
-        self.directory = pathlib.Path(directory)
+        self.directory: typing.Final[pathlib.Path] = pathlib.Path(directory)
 
         if not self.directory.is_dir():
             self.directory.mkdir(parents=True, exist_ok=True)
 
-        self.file = self.directory / 'cache.db'
+        self.file: typing.Final[pathlib.Path] = self.directory / 'cache.db'
 
         self.database: sqlite3.Connection | None = None
 
